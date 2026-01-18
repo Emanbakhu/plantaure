@@ -1,0 +1,41 @@
+@startuml
+
+!theme plain
+
+title Ecommerce System Activity Diagram
+
+start
+
+:User visits website;
+
+if (User logged in?) then (no)
+  :Login/Signup;
+endif
+
+:User logged in;
+
+if (User is Admin?) then (yes)
+  :Show admin dashboard;
+  :Manage products;
+  :View orders;
+  :Manage users;
+else (no)
+  :Browse products;
+  :View product details;
+  :Add to cart;
+  :View cart;
+  if (Proceed to payment?) then (yes)
+    :Create payment;
+    :Process payment;
+    if (Payment successful?) then (yes)
+      :Delete cart;
+      :Order completed;
+    else (no)
+      :Payment failed;
+    endif
+  endif
+endif
+
+stop
+
+@enduml

@@ -1,0 +1,51 @@
+@startuml
+
+!theme plain
+
+title Ecommerce System Sequence Diagram
+
+actor User
+participant Frontend
+participant Backend
+database Database
+
+== Login ==
+
+User -> Frontend: Login
+Frontend -> Backend: POST /user/login
+Backend -> Database: Verify user
+Database --> Backend: User data
+Backend --> Frontend: User info
+Frontend --> User: Logged in
+
+== Browse Products ==
+
+User -> Frontend: View products
+Frontend -> Backend: GET /product
+Backend -> Database: Get products
+Database --> Backend: Products
+Backend --> Frontend: Products list
+Frontend --> User: Display products
+
+== Add to Cart ==
+
+User -> Frontend: Add to cart
+Frontend -> Backend: POST /cart/add
+Backend -> Database: Save cart
+Database --> Backend: Cart saved
+Backend --> Frontend: Success
+Frontend --> User: Item added
+
+== Payment ==
+
+User -> Frontend: Checkout
+Frontend -> Backend: POST /payment/add
+Backend -> Database: Create payment
+Database --> Backend: Payment saved
+Frontend -> Backend: POST /payment/verify
+Backend -> Database: Delete cart
+Database --> Backend: Cart deleted
+Backend --> Frontend: Payment URL
+Frontend --> User: Redirect to payment
+
+@enduml

@@ -1,0 +1,98 @@
+@startuml
+
+!define OBJECT_DIAGRAM
+
+' User Objects
+object "user1:User" as user1 {
+  _id = "507f1f77bcf86cd799439001"
+  username = "john_doe"
+  email = "john@example.com"
+  password = "hashed_password"
+  isAdmin = false
+}
+
+object "admin1:User" as admin1 {
+  _id = "507f1f77bcf86cd799439002"
+  username = "admin_user"
+  email = "admin@example.com"
+  password = "hashed_admin_password"
+  isAdmin = true
+}
+
+' Product Objects
+object "product1:Product" as product1 {
+  _id = "507f1f77bcf86cd799439011"
+  title = "Monstera Deliciosa"
+  description = "Large indoor plant"
+  price = "34.99"
+  image = "/monstera.jpg"
+  category = "Indoor"
+}
+
+object "product2:Product" as product2 {
+  _id = "507f1f77bcf86cd799439012"
+  title = "Lavender Bush"
+  description = "Fragrant outdoor plant"
+  price = "19.99"
+  image = "/lavender.jpg"
+  category = "Outdoor"
+}
+
+object "product3:Product" as product3 {
+  _id = "507f1f77bcf86cd799439013"
+  title = "Snake Plant"
+  description = "Low-maintenance indoor"
+  price = "24.99"
+  image = "/snake-plant.jpg"
+  category = "Indoor"
+}
+
+' CartItem Objects
+object "cartItem1:CartItem" as cartItem1 {
+  _id = "507f1f77bcf86cd799439021"
+  productId = "507f1f77bcf86cd799439011"
+  title = "Monstera Deliciosa"
+  price = 34.99
+  quantity = 2
+}
+
+object "cartItem2:CartItem" as cartItem2 {
+  _id = "507f1f77bcf86cd799439022"
+  productId = "507f1f77bcf86cd799439012"
+  title = "Lavender Bush"
+  price = 19.99
+  quantity = 1
+}
+
+' Cart Object
+object "cart1:Cart" as cart1 {
+  _id = "507f1f77bcf86cd799439031"
+  email = "john@example.com"
+  username = "john_doe"
+}
+
+' Payment Object
+object "payment1:Payment" as payment1 {
+  _id = "507f1f77bcf86cd799439041"
+  email = "john@example.com"
+  total = 89.97
+}
+
+' Relationships
+user1 --> cart1 : owns
+user1 --> payment1 : made
+cart1 --> cartItem1 : contains
+cart1 --> cartItem2 : contains
+cartItem1 --> product1 : references
+cartItem2 --> product2 : references
+cart1 --> payment1 : converts to
+
+note right of user1
+  Regular user
+end note
+
+note right of cart1
+  Cart with 2 items
+end note
+
+@enduml

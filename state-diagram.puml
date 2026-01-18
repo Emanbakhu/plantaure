@@ -1,0 +1,30 @@
+@startuml
+
+!theme plain
+
+title Ecommerce System State Diagram
+
+[*] --> NotLoggedIn
+
+NotLoggedIn --> LoggedIn : Login/Signup
+
+LoggedIn --> Browsing : Regular User
+LoggedIn --> AdminDashboard : Admin User
+
+Browsing --> CartWithItems : Add to cart
+CartWithItems --> Checkout : Proceed
+Checkout --> Processing : Verify payment
+Processing --> PaymentCompleted : Success
+Processing --> CartWithItems : Cancelled
+PaymentCompleted --> Browsing : Done
+
+AdminDashboard --> ManageProducts : Manage
+AdminDashboard --> ViewOrders : Orders
+AdminDashboard --> ManageUsers : Users
+ManageProducts --> AdminDashboard : Done
+ViewOrders --> AdminDashboard : Done
+ManageUsers --> AdminDashboard : Done
+
+LoggedIn --> NotLoggedIn : Logout
+
+@enduml
